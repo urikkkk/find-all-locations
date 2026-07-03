@@ -71,6 +71,7 @@ Compose ONE Python script by loading and combining code from these templates:
 1. **Discovery phase** from `~/.agents/skills/nimble-place-finder/references/pipeline-template.md` — Google Maps multi-query zone-based search, dedup, normalize, score
 2. **Enrichment phases** from `references/enrichment-template.md` (this skill) — website/social search, social verification with confidence scoring, website crawl
 3. **Social patterns** from `references/social-verification.md` (this skill) — confidence scoring model, profile validation
+4. **Optional X/Twitter signals** from `references/xquik-twitter-signal-enrichment.md` (this skill) — use reviewed Xquik exports to add recent X/Twitter evidence when the user provides them
 
 ### Script Structure (6 phases, each checkpointed)
 
@@ -90,6 +91,7 @@ Phase 3: Social Discovery + Verification
    Instagram: 3-strategy search using site:instagram.com (NOT include_domains)
    Facebook: 3-strategy search using site:facebook.com
    TikTok: nimble_social_tiktok_discover_users primary, search_posts fallback
+   X/Twitter: optional Xquik export enrichment when the user provides reviewed export data
    Confidence scoring per match: domain_match(60) + name_match_title(40) + name_match_url(30) + location_match(20) + profile_page(10)
    Writes: Sheet "master" tab social columns (*_verified, *_confidence, *_match_reason, *_evidence)
    Concurrency: 15
@@ -229,4 +231,5 @@ These files are loaded by absolute path during script generation:
 | `~/.agents/skills/nimble-place-finder/references/scoring-patterns.md` | Category-specific scoring formulas |
 | `references/enrichment-template.md` | Phases 2-4 code template (enrichment, social, crawl) |
 | `references/social-verification.md` | Social discovery + confidence scoring guide |
+| `references/xquik-twitter-signal-enrichment.md` | Optional X/Twitter signal enrichment from reviewed Xquik exports |
 | `references/webapp-template.md` | Interactive map HTML template |
